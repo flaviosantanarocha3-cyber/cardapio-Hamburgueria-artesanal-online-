@@ -1,0 +1,32 @@
+
+/* ============ ANIMAÇÕES ============ */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: none; }
+        }
+        @keyframes popIn {
+            from { opacity: 0; transform: translateY(14px) scale(0.98); }
+            to { opacity: 1; transform: none; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            * { animation: none !important; transition: none !important; }
+        }
+
+        /* ============ RESPONSIVO ============ */
+        @media (max-width: 680px) {
+            header { flex-direction: column; gap: 12px; padding: 14px 16px; text-align: center; }
+            .horario { white-space: normal; }
+            .grid-cardapio { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
+            .grid-bebidas { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+            .card-produto > img { height: 130px; }
+            .card-bebidas > img { height: 120px; }
+            .caixa-produto { padding: 12px 13px 14px; }
+            .nome-produto { font-size: 0.9rem; }
+            .descricao-produto { font-size: 0.76rem; }
+            .valor { font-size: 1.45rem; }
+            .add-to-card-btn { font-size: 0.68rem; padding: 11px 10px; }
+            .botoes-modal { flex-direction: column; }
+            footer { bottom: 14px; }
+            #cart-btn { width: 100%; max-width: 430px; justify-content: center; }
+        }
+

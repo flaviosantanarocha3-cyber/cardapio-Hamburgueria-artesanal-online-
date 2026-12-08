@@ -1,0 +1,295 @@
+/* ============ ESTRUTURA / GRIDS ============ */
+#menu {
+  /* Variáveis locais do menu */
+  --menu-superficie: #161412;
+  --menu-superficie-2: #1e1a15;
+  --menu-borda: rgba(255, 255, 255, 0.09);
+  --menu-raio: 22px;
+  --menu-texto-suave: #a8a29a;
+  --menu-ambar: #ffb300;
+  --menu-gradiente: linear-gradient(
+    135deg,
+    #ff6a00 0%,
+    #ff9d00 55%,
+    #ffc53d 100%
+  );
+  --menu-gradiente-preco: linear-gradient(135deg, #ff8a00, #ffd54f);
+  --menu-borda-hover: rgba(255, 150, 0, 0.45);
+  --menu-sombra-hover:
+    0 22px 48px rgba(0, 0, 0, 0.55), 0 8px 30px rgba(255, 120, 0, 0.12);
+  --menu-img-produto-bg: #24211c;
+  --menu-img-bebida-bg: radial-gradient(
+    circle at 50% 35%,
+    rgba(255, 170, 0, 0.09),
+    transparent 70%
+  );
+  --menu-btn-texto: #221100;
+  --menu-btn-sombra:
+    0 8px 22px rgba(255, 120, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  --menu-btn-sombra-hover:
+    0 12px 30px rgba(255, 120, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 32px);
+}
+
+.grid-cardapio,
+.grid-bebidas {
+  display: flex;
+}
+
+.grid-cardapio {
+  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+  gap: 22px;
+}
+
+.grid-bebidas {
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+/* ============ CARDS ============ */
+.card-produto,
+.card-bebidas {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(
+    180deg,
+    var(--menu-superficie-2),
+    var(--menu-superficie)
+  );
+  border: 1px solid var(--menu-borda);
+  border-radius: var(--menu-raio);
+  overflow: hidden;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+  animation: fadeUp 0.6s ease both;
+}
+
+/* entrada escalonada dos cards */
+.grid-cardapio > :nth-child(1),
+.grid-bebidas > :nth-child(1) {
+  animation-delay: 0.02s;
+}
+.grid-cardapio > :nth-child(2),
+.grid-bebidas > :nth-child(2) {
+  animation-delay: 0.07s;
+}
+.grid-cardapio > :nth-child(3),
+.grid-bebidas > :nth-child(3) {
+  animation-delay: 0.12s;
+}
+.grid-cardapio > :nth-child(4),
+.grid-bebidas > :nth-child(4) {
+  animation-delay: 0.17s;
+}
+.grid-cardapio > :nth-child(5),
+.grid-bebidas > :nth-child(5) {
+  animation-delay: 0.22s;
+}
+.grid-cardapio > :nth-child(6),
+.grid-bebidas > :nth-child(6) {
+  animation-delay: 0.27s;
+}
+.grid-cardapio > :nth-child(7),
+.grid-bebidas > :nth-child(7) {
+  animation-delay: 0.32s;
+}
+.grid-cardapio > :nth-child(8),
+.grid-bebidas > :nth-child(8) {
+  animation-delay: 0.37s;
+}
+
+/* filete de acento no topo (aparece no hover) */
+.card-produto::before,
+.card-bebidas::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 20px;
+  right: 20px;
+  height: 3px;
+  border-radius: 0 0 6px 6px;
+  background: var(--menu-gradiente);
+  opacity: 0;
+  transform: scaleX(0.5);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+  z-index: 2;
+}
+
+.card-produto:hover,
+.card-bebidas:hover {
+  transform: translateY(-6px);
+  border-color: var(--menu-borda-hover);
+  box-shadow: var(--menu-sombra-hover);
+}
+
+.card-produto:hover::before,
+.card-bebidas:hover::before {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.card-produto > img,
+.card-bebidas > img {
+  width: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.card-produto > img {
+  height: 175px;
+  background: var(--menu-img-produto-bg);
+}
+
+.card-bebidas > img {
+  height: 150px;
+  padding: 1px;
+  background: var(--menu-img-bebida-bg);
+}
+
+.card-produto:hover > img,
+.card-bebidas:hover > img {
+  transform: scale(1.07);
+}
+
+.caixa-produto {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.nome-produto {
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.2px;
+}
+
+.descricao-produto {
+  color: var(--menu-texto-suave);
+  font-size: 0.84rem;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.6em;
+}
+
+.caixa-valor-botao {
+  margin-top: auto;
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.valor {
+  font-family: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  font-size: 1.75rem;
+  letter-spacing: 1px;
+  color: var(--menu-ambar);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .valor {
+    background: var(--menu-gradiente-preco);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+}
+
+/* Botão adicionar — pill em gradiente */
+.add-to-card-btn {
+  appearance: none;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Roboto", Arial, sans-serif;
+  font-weight: 800;
+  font-size: 0.76rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--menu-btn-texto);
+  background: var(--menu-gradiente);
+  border-radius: 999px;
+  padding: 13px 16px;
+  box-shadow: var(--menu-btn-sombra);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+
+.add-to-card-btn::before {
+  content: "+";
+  font-size: 1.15rem;
+  font-weight: 900;
+  line-height: 1;
+  margin-right: 8px;
+}
+
+.add-to-card-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.07);
+  box-shadow: var(--menu-btn-sombra-hover);
+}
+
+.add-to-card-btn:active {
+  transform: scale(0.97);
+}
+
+.cf-btn-lift {
+  will-change: transform;
+}
+
+/* ============ SEÇÃO BEBIDAS ============ */
+.container-bebidas {
+  margin-top: 58px;
+  padding-top: 6px;
+  border-top: 1px solid var(--menu-borda);
+}
+
+/* ============ SLIDES DO CARDÁPIO ============ */
+.swiper-lanches,
+.swiper-bebidas {
+  width: 100%;
+  padding: 8px 4px 44px;
+  overflow: hidden;
+}
+
+.swiper-lanches .swiper-slide,
+.swiper-bebidas .swiper-slide {
+  height: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.swiper-lanches .swiper-pagination-bullet,
+.swiper-bebidas .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  background: var(--menu-texto-suave, #a8a29a);
+  opacity: 0.45;
+}
+
+.swiper-lanches .swiper-pagination-bullet-active,
+.swiper-bebidas .swiper-pagination-bullet-active {
+  background: var(--menu-destaque, #ffb300);
+  opacity: 1;
+  transform: scale(1.25);
+}

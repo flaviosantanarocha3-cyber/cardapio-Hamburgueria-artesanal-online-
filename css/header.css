@@ -1,0 +1,151 @@
+/* =====================================================
+   HEADER E TÍTULOS DE SEÇÃO (Variáveis locais + DRY)
+   ===================================================== */
+
+:root {
+  /* Base atual do componente */
+  --cor-horario-fundo: #18181b;
+  --cor-horario-texto: #e4e4e7;
+  --cor-acento-borda: #3f3f46;
+
+  /* Estado aberto */
+  --cor-horario-aberto-fundo: #0f291a;
+  --cor-horario-aberto-texto: #86efac;
+  --cor-horario-aberto-borda: #22c55e;
+
+  /* Estado fechado (destaque maior) */
+  --cor-horario-fechado-fundo: #3b1114;
+  --cor-horario-fechado-texto: #fca5a5;
+  --cor-horario-fechado-borda: #ef4444;
+}
+
+.horario-aberto {
+  --cor-horario-fundo: var(--cor-horario-aberto-fundo);
+  --cor-horario-texto: var(--cor-horario-aberto-texto);
+  --cor-acento-borda: var(--cor-horario-aberto-borda);
+}
+
+.horario-fechado {
+  --cor-horario-fundo: var(--cor-horario-fechado-fundo);
+  --cor-horario-texto: var(--cor-horario-fechado-texto);
+  --cor-acento-borda: var(--cor-horario-fechado-borda);
+  font-weight: 600;
+}
+
+header {
+  /* Variáveis locais do header */
+  --cor-fundo-header: rgba(13, 12, 10, 0.8);
+  --cor-borda-header: rgba(255, 255, 255, 0.09);
+  --cor-avatar-bg: #222;
+  --cor-acento: #ff8a00;
+  --cor-acento-brilho: rgba(255, 138, 0, 0.18);
+  --cor-acento-borda: rgba(255, 138, 0, 0.35);
+  --cor-texto-secundario: #a8a29a;
+  --cor-horario-texto: #ffd9a8;
+  --cor-horario-fundo: rgba(255, 138, 0, 0.12);
+
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px clamp(16px, 4vw, 44px);
+  background: var(--cor-fundo-header);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--cor-borda-header);
+}
+
+.caixa-header {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  align-items: center;
+}
+
+.caixa-header img {
+  grid-row: 1 / 3;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--cor-avatar-bg);
+  border: 2px solid var(--cor-acento);
+  box-shadow:
+    0 0 0 3px var(--cor-acento-brilho),
+    0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+.caixa-header h1 {
+  grid-column: 2;
+  font-size: 1.9rem;
+  letter-spacing: 2.5px;
+  line-height: 1;
+}
+
+.caixa-header span {
+  grid-column: 2;
+  font-size: 0.78rem;
+  color: var(--cor-texto-secundario);
+  letter-spacing: 0.3px;
+}
+
+.horario {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  color: var(--cor-horario-texto);
+  background: var(--cor-horario-fundo);
+  border: 1px solid var(--cor-acento-borda);
+  padding: 9px 18px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* ============ TÍTULOS DE SEÇÃO ============ */
+h2 {
+  /* Variáveis locais dos títulos de seção */
+  --cor-linha-gradiente: linear-gradient(
+    135deg,
+    #ff6a00 0%,
+    #ff9d00 55%,
+    #ffc53d 100%
+  );
+  --cor-linha-sombra: rgba(255, 140, 0, 0.55);
+
+  text-align: center;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin: 46px 0 26px;
+}
+
+/* Fonte display compartilhada entre título principal do header e títulos de seção */
+.caixa-header h1,
+h2 {
+  font-family: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  font-weight: 400;
+}
+
+h2::after {
+  content: "";
+  display: block;
+  width: 78px;
+  height: 4px;
+  margin: 10px auto 0;
+  border-radius: 99px;
+  background: var(--cor-linha-gradiente);
+  box-shadow: 0 2px 14px var(--cor-linha-sombra);
+}
+
+.meu-carinho {
+  margin: 0 0 4px;
+  font-size: 2rem;
+}
+
+.meu-carinho::after {
+  display: none;
+}

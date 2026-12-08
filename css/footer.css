@@ -1,0 +1,321 @@
+/* ============ FOOTER / CARRINHO FLUTUANTE ============ */
+footer {
+  /* Variáveis locais do footer e botão flutuante */
+  --footer-gradiente: linear-gradient(
+    135deg,
+    #ff6a00 0%,
+    #ff9d00 55%,
+    #ffc53d 100%
+  );
+  --footer-btn-texto: #221100;
+  --footer-btn-sombra:
+    0 14px 42px rgba(255, 120, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  --footer-contador-bg: #1c130a;
+  --footer-contador-texto: #ffd54f;
+
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 20px;
+  z-index: 60;
+  display: flex;
+  justify-content: center;
+  padding: 0 16px;
+  pointer-events: none;
+}
+
+#cart-btn {
+  pointer-events: auto;
+  appearance: none;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  font-size: 1.25rem;
+  letter-spacing: 2px;
+  color: var(--footer-btn-texto);
+  background: var(--footer-gradiente);
+  padding: 13px 30px;
+  border-radius: 999px;
+  box-shadow: var(--footer-btn-sombra);
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+
+#cart-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  filter: brightness(1.05);
+}
+
+#cart-btn:active {
+  transform: scale(0.98);
+}
+
+#cart-counter {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--footer-contador-bg);
+  color: var(--footer-contador-texto);
+  font-family: "Roboto", Arial, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.icone-carrinho {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  filter: brightness(0);
+}
+
+/* ============ MODAL DO CARRINHO ============ */
+.container-modal {
+  /* Variáveis locais do modal */
+  --modal-backdrop: rgba(5, 4, 3, 0.72);
+  --modal-caixa-bg: linear-gradient(180deg, #1d1915, #14110e);
+  --modal-caixa-borda: rgba(255, 255, 255, 0.12);
+  --modal-caixa-sombra: 0 30px 80px rgba(0, 0, 0, 0.7);
+  --modal-scroll-thumb: rgba(255, 255, 255, 0.15);
+  --modal-linha: rgba(255, 255, 255, 0.09);
+  --modal-texto: #f6f3ec;
+  --modal-texto-suave: #a8a29a;
+  --modal-ambar: #ffb300;
+  --modal-acento: #ff8a00;
+  --modal-gradiente: linear-gradient(
+    135deg,
+    #ff6a00 0%,
+    #ff9d00 55%,
+    #ffc53d 100%
+  );
+  --modal-item-bg: rgba(255, 255, 255, 0.04);
+  --modal-btn-item-bg: rgba(255, 255, 255, 0.06);
+  --modal-btn-item-borda: rgba(255, 255, 255, 0.14);
+  --modal-input-bg: #0f0d0b;
+  --modal-placeholder: #6b655c;
+  --modal-focus-anel: rgba(255, 138, 0, 0.18);
+  --modal-erro: #ff8a80;
+  --modal-fechar-borda: rgba(255, 255, 255, 0.22);
+  --modal-checkout-texto: #221100;
+  --modal-checkout-sombra: 0 8px 22px rgba(255, 120, 0, 0.35);
+
+  display: none; /* seu script.js controla a abertura (mantido) */
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--modal-backdrop);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+/* compatibilidade: se o JS abrir por classe, também funciona */
+.container-modal.aberto,
+.container-modal.ativo,
+.container-modal.active,
+.container-modal.show,
+.container-modal.open {
+  display: flex;
+}
+
+.modal-caixa-menor {
+  width: 100%;
+  max-width: 540px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--modal-caixa-bg);
+  border: 1px solid var(--modal-caixa-borda);
+  border-radius: 26px;
+  padding: 28px 26px;
+  box-shadow: var(--modal-caixa-sombra);
+  animation: popIn 0.3s ease;
+}
+
+.modal-caixa-menor::-webkit-scrollbar {
+  width: 8px;
+}
+
+.modal-caixa-menor::-webkit-scrollbar-thumb {
+  background: var(--modal-scroll-thumb);
+  border-radius: 99px;
+}
+
+.modal-caixa-menor::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.card-item,
+#cart-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+/* linhas do carrinho (geradas pelo seu script.js) */
+#cart-item > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--modal-item-bg);
+  border: 1px solid var(--modal-linha);
+  border-radius: 14px;
+  padding: 11px 13px;
+  font-size: 0.88rem;
+}
+
+#cart-item button {
+  background: var(--modal-btn-item-bg);
+  border: 1px solid var(--modal-btn-item-borda);
+  color: var(--modal-texto);
+  border-radius: 10px;
+  padding: 6px 11px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.78rem;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+
+#cart-item button:hover {
+  border-color: var(--modal-acento);
+  color: var(--modal-ambar);
+}
+
+.preco-total {
+  font-family: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: 2px;
+  text-align: right;
+}
+
+.preco-total span {
+  color: var(--modal-ambar);
+}
+
+.endereco-entrega {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--modal-texto-suave);
+  margin: 18px 0 10px;
+}
+
+.input-type {
+  width: 100%;
+  background: var(--modal-input-bg);
+  border: 1px solid var(--modal-caixa-borda);
+  border-radius: 13px;
+  color: var(--modal-texto);
+  padding: 13px 15px;
+  margin-bottom: 10px;
+  font-size: 0.92rem;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.input-type::placeholder {
+  color: var(--modal-placeholder);
+}
+
+.input-type:focus {
+  outline: none;
+  border-color: var(--modal-acento);
+  box-shadow: 0 0 0 3px var(--modal-focus-anel);
+}
+
+/* Fonte padrão compartilhada entre botões do modal e inputs */
+.input-type,
+.botoes-modal .botao {
+  font-family: "Roboto", Arial, sans-serif;
+}
+
+.digite-erro {
+  color: var(--modal-erro);
+  font-size: 0.83rem;
+  margin: 2px 0 6px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.botoes-modal {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.botoes-modal .botao {
+  flex: 1;
+  appearance: none;
+  cursor: pointer;
+  border-radius: 999px;
+  padding: 14px 10px;
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease,
+    background 0.2s ease;
+}
+
+#close-modal-btn {
+  background: transparent;
+  border: 1px solid var(--modal-fechar-borda);
+  color: var(--modal-texto);
+}
+
+#close-modal-btn:hover {
+  background: var(--modal-btn-item-bg);
+}
+
+#checkout-btn {
+  background: var(--modal-gradiente);
+  border: none;
+  color: var(--modal-checkout-texto);
+  box-shadow: var(--modal-checkout-sombra);
+}
+
+#checkout-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.toast-demo {
+  /* Variáveis locais do toast */
+  --toast-bg: #221d17;
+  --toast-texto: #f6f3ec;
+  --toast-borda: rgba(255, 170, 0, 0.5);
+  --toast-sombra: 0 12px 32px rgba(0, 0, 0, 0.6);
+
+  position: fixed;
+  bottom: 96px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--toast-bg);
+  color: var(--toast-texto);
+  border: 1px solid var(--toast-borda);
+  padding: 12px 22px;
+  border-radius: 999px;
+  z-index: 200;
+  font-size: 0.85rem;
+  font-weight: 500;
+  box-shadow: var(--toast-sombra);
+  white-space: nowrap;
+}
