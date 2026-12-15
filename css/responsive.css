@@ -30,6 +30,10 @@
 }
 
 @media (max-width: 561px) {
+  html,
+  body {
+    overflow-x: hidden;
+  }
   .caixa-header span {
     display: none;
   }
@@ -41,6 +45,10 @@
 
 /* ============ 480PX ============ */
 @media (max-width: 480px) {
+  html,
+  body {
+    overflow-x: hidden;
+  }
   header {
     display: flex;
     flex-direction: column;
@@ -51,6 +59,10 @@
 
 /* ============ 360PX ============ */
 @media (max-width: 361px) {
+  html,
+  body {
+    overflow-x: hidden;
+  }
   .capa-video video,
   .capa-fundo {
     object-position: 90% center;
